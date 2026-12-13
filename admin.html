@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Quản trị - RINNA Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --font-body: 'Be Vietnam Pro', Arial, sans-serif; --font-title: 'Playfair Display', Georgia, serif; }
+body { font-family: var(--font-body); background: #fff8fb; color: #694c59; }
+button, input, select, textarea { font-family: inherit; }
+header { background: #f9dce8; padding: 22px; text-align: center; }
+header h1 { color: #c85d89; font-family: var(--font-title); font-size: 26px; letter-spacing: 3px; }
+header p { margin-top: 6px; font-size: 13px; }
+header a { color: #98677d; }
+.container { width: 94%; max-width: 1200px; margin: 30px auto; }
+h2.title { text-align: center; color: #c75c89; margin: 20px 0 30px; font-family: var(--font-title); }
+/* ===== Quản trị ===== */
+.admin-link { color: #b9899f; font-size: 12px; text-decoration: none; }
+.admin-box { max-width: 380px; margin: 0 auto; display: flex; gap: 10px; }
+.admin-box input, .admin-tools input, .admin-tools select { padding: 11px 14px; border: 1px solid #efb9cd; border-radius: 14px; outline: none; font-size: 14px; color: #694c59; background: #fff; }
+.admin-box input { flex: 1; }
+.admin-box button, .admin-tools button { padding: 11px 16px; border: none; border-radius: 14px; background: #df78a1; color: #fff; cursor: pointer; font-size: 14px; }
+.admin-stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 12px; margin-bottom: 16px; }
+.admin-stats div { background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 3px 10px #f0dce5; text-align: center; font-size: 13px; }
+.admin-stats b { display: block; font-size: 20px; color: #e16c98; }
+.admin-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.admin-tools input { flex: 1; min-width: 180px; }
+.admin-table-wrap { overflow-x: auto; background: #fff; border-radius: 14px; box-shadow: 0 3px 10px #f0dce5; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px; }
+.admin-table th, .admin-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #f7e6ed; vertical-align: top; }
+.admin-table th { background: #fceaf1; color: #87546b; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🌸 RINNA · QUẢN TRỊ</h1>
+   </header>
+
+<div class="container">
+<section id="admin">
+    <h2 class="title">🔐 QUẢN TRỊ ĐƠN HÀNG</h2>
+    <div class="admin-box" id="adminLogin">
+        <input type="password" id="adminKey" placeholder="Mật khẩu quản trị">
+        <button onclick="adminLogin()">Đăng nhập</button>
+    </div>
+    <div id="adminPanel" style="display:none">
+        <div class="admin-stats" id="adminStats"></div>
+        <div class="admin-tools">
+            <input type="text" id="adminSearch" placeholder="Tìm theo mã đơn, tên, SĐT, địa chỉ..." oninput="renderAdmin()">
+            <select id="adminStatus" onchange="renderAdmin()"></select>
+            <button onclick="reloadAdmin()">↻ Tải lại</button>
+            <button onclick="exportCSV()">⬇ Xuất Excel</button>
+            <button onclick="adminLogout()">Đăng xuất</button>
+        </div>
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Đặt gì</th><th>Tổng tiền</th><th>Dự kiến giao</th><th>Trạng thái</th></tr></thead>
+                <tbody id="adminRows"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</div>
+
+<script>
+// Dán cùng link Google Apps Script như trong index.html. Để trống = chỉ xem đơn đặt trên máy này.
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyKusjTd8i4deTRjzDBw_EeMwa0gN5cUGPAzTMReAN3J6GYgBzGiu8VC5UmYHdJPt3i/exec";
+const ADMIN_LOCAL_PASS = "adminrinna";   // chỉ dùng khi chưa có SHEET_URL (hãy đổi)
+const ORDERS_KEY = "pinkyOrders";
+const STATUSES = ["Chờ xác nhận", "Đang chuẩn bị", "Đang giao", "Đã giao", "Đã hủy"];
+let orders = [];
+try { orders = JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; } catch (e) { orders = []; }
+let adminOrders = [], adminKey = "";
+
+const formatPrice = price => price.toLocaleString("vi-VN") + "đ";
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtDate = d => d.toLocaleDateString("vi-VN", { weekday: "short", day: "2-digit", month: "2-digit" });
+const deliveryText = o => fmtDate(new Date(o.deliveryFrom)) + " - " + fmtDate(new Date(o.deliveryTo));
+
+function postSheet(payload) {
+    if (!SHEET_URL) return;
+    fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {});
+}
+
+async function loadOrders() {
+    if (!SHEET_URL) { adminOrders = orders.slice(); return true; }
+    try {
+        const r = await fetch(SHEET_URL + "?action=list&key=" + encodeURIComponent(adminKey));
+        const j = await r.json();
+        if (!j.ok) { alert("Sai mật khẩu quản trị 💦"); return false; }
+        adminOrders = j.orders;
+        return true;
+    } catch (e) {
+        alert("Không tải được đơn hàng từ Google Sheet 💦");
+        return false;
+    }
+}
+
+async function adminLogin() {
+    const key = document.getElementById("adminKey").value;
+    if (!SHEET_URL && key !== ADMIN_LOCAL_PASS) { alert("Sai mật khẩu quản trị 💦"); return; }
+    adminKey = key;
+    if (!(await loadOrders())) return;
+    document.getElementById("adminLogin").style.display = "none";
+    document.getElementById("adminPanel").style.display = "block";
+    renderAdmin();
+}
+
+function adminLogout() {
+    adminKey = ""; adminOrders = [];
+    document.getElementById("adminKey").value = "";
+    document.getElementById("adminPanel").style.display = "none";
+    document.getElementById("adminLogin").style.display = "flex";
+}
+
+async function reloadAdmin() { if (await loadOrders()) renderAdmin(); }
+
+function renderAdmin() {
+    const q = document.getElementById("adminSearch").value.toLowerCase().trim();
+    const st = document.getElementById("adminStatus").value;
+    const list = adminOrders.filter(o => (!st || o.status === st) &&
+        (!q || [o.code, o.name, o.phone, o.email, o.address].join(" ").toLowerCase().includes(q)));
+    const revenue = adminOrders.filter(o => o.status !== "Đã hủy").reduce((sum, o) => sum + (+o.total || 0), 0);
+
+    document.getElementById("adminStats").innerHTML =
+        `<div><b>${adminOrders.length}</b>Tổng đơn</div>
+         <div><b>${adminOrders.filter(o => o.status === STATUSES[0]).length}</b>Chờ xác nhận</div>
+         <div><b>${formatPrice(revenue)}</b>Doanh thu (không tính đơn hủy)</div>`;
+
+    document.getElementById("adminRows").innerHTML = list.length ? list.map(o => `<tr>
+        <td><b>${esc(o.code)}</b><br>${esc(new Date(o.createdAt).toLocaleString("vi-VN"))}</td>
+        <td>${esc(o.name)}<br>${esc(o.phone)}<br>${esc(o.email)}<br>${esc(o.address)}${o.note ? "<br><i>Ghi chú: " + esc(o.note) + "</i>" : ""}</td>
+        <td style="white-space:pre-line">${esc(o.items)}</td>
+        <td>${formatPrice(+o.total || 0)}</td>
+        <td>${esc(deliveryText(o))}</td>
+        <td><select onchange="setStatus('${esc(o.code)}', this.value)">${STATUSES.map(s => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+    </tr>`).join("") : `<tr><td colspan="6" style="text-align:center">Chưa có đơn hàng nào</td></tr>`;
+}
+
+function setStatus(code, status) {
+    [adminOrders, orders].forEach(arr => arr.forEach(o => { if (o.code === code) o.status = status; }));
+    try { localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); } catch (e) {}
+    postSheet({ action: "status", key: adminKey, code, status });
+    renderAdmin();
+}
+
+function exportCSV() {
+    const cols = ["code", "createdAt", "name", "phone", "email", "address", "note", "items", "total", "status", "deliveryFrom", "deliveryTo"];
+    const q = v => { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    const csv = "\uFEFF" + [cols.join(",")].concat(adminOrders.map(o => cols.map(c => q(o[c])).join(","))).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "don-hang.csv";
+    a.click();
+}
+
+document.getElementById("adminStatus").innerHTML = '<option value="">Tất cả trạng thái</option>' + STATUSES.map(s => `<option>${s}</option>`).join("");
+document.getElementById("adminKey").addEventListener("keydown", e => { if (e.key === "Enter") adminLogin(); });
+</script>
+
+</body>
+</html>

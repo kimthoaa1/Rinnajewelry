@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RINNA JEWELRY - Trang sức xinh</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-body); background: #fff8fb; color: #694c59; }
+
+header { background: #f9dce8; padding: 22px; text-align: center; }
+header h1 { color: #c85d89; font-size: 32px; letter-spacing: 3px; }
+header p { margin-top: 8px; color: #98677d; }
+
+/* Giỏ hàng góc phải trên */
+.cart-btn {
+    position: fixed; top: 14px; right: 14px; z-index: 900;
+    width: 48px; height: 48px; border-radius: 50%; border: none;
+    background: #fff; font-size: 22px; cursor: pointer;
+    box-shadow: 0 3px 12px #e3b8ca; transition: 0.3s;
+}
+.cart-btn:hover { transform: scale(1.08); }
+
+.account-btn {
+    position: fixed; top: 14px; right: 72px; z-index: 900;
+    width: 48px; height: 48px; border-radius: 50%; border: none;
+    background: #fff; color: #c85d89; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 12px #e3b8ca; transition: 0.3s;
+}
+.account-btn:hover { transform: scale(1.08); }
+
+.mobile-bar { display: none; align-items: center; background: #fff; box-shadow: 0 3px 10px #ead5df; }
+.bar-icons { display: flex; padding-right: 8px; }
+.bar-icons button {
+    border: none; background: none; color: #c85d89; cursor: pointer;
+    padding: 12px 12px; display: flex; align-items: center;
+}
+.account-hello { margin-bottom: 14px; font-size: 14px; color: #98677d; line-height: 1.6; }
+.feedback-form .ghost { background: #fff; color: #c75c89; border: 1px solid #efb9cd; }
+.feedback-form .ghost:hover { background: #fceaf1; color: #c75c89; }
+.cart-count {
+    position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px;
+    padding: 0 5px; border-radius: 10px; background: #e16c98; color: #fff;
+    font-size: 12px; font-weight: bold; line-height: 20px; display: none;
+}
+
+nav {
+    display: flex; justify-content: center; flex-wrap: wrap;
+    background: #fff; padding: 12px; gap: 10px; box-shadow: 0 3px 10px #ead5df;
+}
+nav button {
+    border: none; padding: 12px 20px; border-radius: 25px; background: #fceaf1;
+    color: #87546b; cursor: pointer; font-size: 15px; transition: 0.3s;
+}
+nav button:hover, nav button.active { background: #e989ad; color: white; }
+
+.nav-dropdown { position: relative; }
+.dropdown-menu {
+    display: none; position: absolute; top: 100%; left: 0; min-width: 180px;
+    background: #fff; border-radius: 15px; padding: 8px; z-index: 50;
+    box-shadow: 0 6px 20px #e9bdcf;
+}
+.nav-dropdown.open .dropdown-menu { display: block; }
+.dropdown-menu button {
+    display: block; width: 100%; text-align: left; margin: 0;
+    padding: 10px 14px; border-radius: 10px; background: #fff;
+}
+@media (hover: hover) and (min-width: 769px) {
+    .nav-dropdown:hover .dropdown-menu { display: block; }
+}
+
+.container { width: 90%; max-width: 1200px; margin: 30px auto; }
+
+.banner {
+    background: linear-gradient(120deg,#f9dce8,#fff0f5); padding: 55px 25px;
+    text-align: center; border-radius: 20px; margin-bottom: 30px;
+}
+.banner h2 { color: #c75c89; font-size: 30px; margin-bottom: 15px; }
+.banner p { margin-bottom: 20px; }
+.banner button {
+    padding: 12px 25px; border: none; border-radius: 25px;
+    background: #df78a1; color: white; cursor: pointer;
+}
+
+h2.title { text-align: center; color: #c75c89; margin: 30px 0; }
+
+.search-box { text-align: center; margin: 25px; }
+.search-box input {
+    width: 80%; max-width: 450px; padding: 14px; border: 1px solid #efb9cd;
+    border-radius: 25px; outline: none; font-size: 15px;
+}
+
+.products { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 25px; }
+.product {
+    background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 12px #f0dce5;
+    transition: 0.3s; cursor: pointer; text-align: center;
+}
+.product:hover { transform: translateY(-7px); box-shadow: 0 7px 18px #e9bdcf; }
+.product img { width: 100%; height: 220px; object-fit: cover; }
+.product h3 { color: #a64d75; margin: 13px; }
+.price { color: #e16c98; font-weight: bold; font-size: 18px; margin-bottom: 15px; }
+.price .old { color: #a99aa2; font-weight: normal; font-size: 14px; margin-left: 6px; }
+.detail-btn {
+    background: #e989ad; border: none; padding: 9px 18px; color: white;
+    border-radius: 20px; margin-bottom: 18px; cursor: pointer;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.detail {
+    background: white; border-radius: 18px; padding: 25px; display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 25px;
+    box-shadow: 0 4px 15px #eedce4;
+}
+.detail img { width: 100%; border-radius: 15px; }
+.detail h2 { color: #c75c89; margin-bottom: 15px; }
+.detail p { margin: 12px 0; line-height: 1.7; }
+.detail .price { margin-bottom: 0; }
+
+.buy-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.buy-row select, .buy-row input {
+    padding: 10px 12px; border: 1px solid #efb9cd; border-radius: 12px;
+    outline: none; font-size: 15px; color: #694c59; background: #fff;
+}
+.buy-row input { width: 70px; }
+.action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn-cart, .btn-buy, .back {
+    padding: 12px 22px; border: none; border-radius: 22px; cursor: pointer; font-size: 15px; color: white;
+}
+.btn-cart { background: #df78a1; }
+.btn-buy { background: #c85d89; }
+.back {
+    background: #e989ad; margin-top: 15px; padding: 0;
+    width: 46px; height: 46px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+.back:hover { background: #c85d89; }
+.share-btn {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
+    padding: 10px 18px; border: 1px solid #efb9cd; border-radius: 22px;
+    background: #fff; color: #c75c89; font-size: 14px; cursor: pointer; transition: 0.3s;
+}
+.share-btn:hover { background: #fceaf1; }
+.detail-media { text-align: center; }
+.btn-cart:disabled, .btn-buy:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.contact { background: white; padding: 30px; border-radius: 15px; line-height: 2.2; }
+
+footer { text-align: center; background: #f9dce8; padding: 25px; margin-top: 40px; color: #965c76; }
+
+/* Form dùng chung */
+.feedback-form {
+    background: white; max-width: 550px; margin: 0 auto; padding: 30px; border-radius: 18px;
+    box-shadow: 0 4px 15px #eedce4; display: flex; flex-direction: column; gap: 15px;
+}
+.feedback-form input, .feedback-form select, .feedback-form textarea {
+    padding: 13px; border: 1px solid #efb9cd; border-radius: 15px; outline: none;
+    font-size: 15px; font-family: inherit; color: #694c59;
+}
+.feedback-form button {
+    padding: 13px; border: none; border-radius: 25px; background: #df78a1;
+    color: white; font-size: 16px; cursor: pointer; transition: 0.3s;
+}
+.feedback-form button:hover { background: #c85d89; }
+.feedback-form button:disabled { opacity: 0.6; cursor: wait; }
+
+/* Bong bóng */
+.thank-bubble {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
+    background: #fff; border: 3px solid #f4b6cc; border-radius: 50%; width: 270px; height: 270px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 30px; color: #c75c89; box-shadow: 0 10px 40px #e9bdcf;
+    z-index: 9999; transition: transform 0.5s cubic-bezier(.34,1.56,.64,1);
+}
+.thank-bubble.show { transform: translate(-50%, -50%) scale(1); }
+.thank-bubble .emoji { font-size: 45px; }
+.thank-bubble h3 { margin: 8px 0; }
+.thank-bubble p { font-size: 14px; color: #98677d; }
+.mini-bubble {
+    position: fixed; bottom: -60px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff, #f9c6da);
+    opacity: 0.8; z-index: 9998; animation: floatUp linear forwards;
+}
+@keyframes floatUp { to { transform: translateY(-110vh); opacity: 0; } }
+
+.toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    background: #c85d89; color: #fff; padding: 12px 22px; border-radius: 25px;
+    z-index: 3000; box-shadow: 0 4px 15px #e3b8ca; font-size: 15px;
+}
+
+/* Bộ lọc + sắp xếp */
+.toolbar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #fceaf1; padding: 15px 20px; border-radius: 15px;
+}
+.filter-btn { border: none; background: transparent; color: #87546b; font-size: 16px; cursor: pointer; }
+.filter-btn:hover { color: #c85d89; }
+#sortSelect {
+    padding: 11px 15px; border: 1px solid #efb9cd; border-radius: 12px; background: white;
+    color: #694c59; font-size: 15px; outline: none; cursor: pointer;
+}
+.count { margin: 18px 0; font-weight: bold; color: #a64d75; }
+.popular-title { margin-top: 50px; }
+
+.overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+    opacity: 0; visibility: hidden; transition: 0.3s; z-index: 999;
+}
+.overlay.show { opacity: 1; visibility: visible; }
+
+.filter-drawer, .cart-drawer {
+    position: fixed; top: 0; width: 360px; max-width: 88%; height: 100%;
+    background: white; transition: 0.35s; z-index: 1000; display: flex; flex-direction: column;
+}
+.filter-drawer { left: 0; transform: translateX(-100%); box-shadow: 4px 0 20px #e9bdcf; }
+.cart-drawer { right: 0; transform: translateX(100%); box-shadow: -4px 0 20px #e9bdcf; }
+.filter-drawer.show, .cart-drawer.show { transform: translateX(0); }
+
+.drawer-head {
+    display: flex; justify-content: flex-end; align-items: center;
+    padding: 15px 20px; border-bottom: 1px solid #f4dde6;
+}
+.cart-drawer .drawer-head { justify-content: space-between; }
+.drawer-head h3 { color: #c75c89; }
+.drawer-head button { border: none; background: none; font-size: 24px; cursor: pointer; color: #694c59; }
+.drawer-body { padding: 25px 20px; }
+.drawer-body h3 { color: #c75c89; margin-bottom: 18px; }
+.drawer-body label { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; cursor: pointer; }
+.drawer-body input[type="checkbox"] { width: 18px; height: 18px; accent-color: #e989ad; }
+
+/* Giỏ hàng */
+.cart-items { flex: 1; overflow-y: auto; padding: 15px 20px; }
+.cart-empty { text-align: center; margin-top: 40px; color: #98677d; }
+.cart-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f7e6ed; position: relative; }
+.cart-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; }
+.cart-item .info { flex: 1; font-size: 14px; }
+.cart-item .info b { color: #a64d75; }
+.cart-item .info small { color: #98677d; display: block; margin: 2px 0; }
+.qty-box { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; }
+.qty-box button {
+    width: 26px; height: 26px; border: 1px solid #efb9cd; background: #fff;
+    border-radius: 50%; cursor: pointer; color: #c75c89;
+}
+.remove-item { position: absolute; top: 8px; right: 0; border: none; background: none; cursor: pointer; font-size: 16px; color: #b9a2ad; }
+.cart-foot { padding: 18px 20px; border-top: 1px solid #f4dde6; }
+.cart-foot p { margin-bottom: 8px; }
+.cart-foot .note { font-size: 13px; color: #98677d; }
+.cart-foot .buy-btn {
+    width: 100%; margin-top: 8px; padding: 13px; border: none; border-radius: 25px;
+    background: #df78a1; color: white; font-size: 16px; cursor: pointer;
+}
+.cart-foot .buy-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Xác nhận đặt hàng */
+.modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 2000;
+    display: none; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 30px 15px;
+}
+.modal.show { display: flex; }
+.modal-box {
+    background: #fff; width: 100%; max-width: 520px; border-radius: 18px;
+    padding: 28px; position: relative; box-shadow: 0 10px 40px #e9bdcf;
+}
+.modal-box h3 { color: #c75c89; margin-bottom: 15px; }
+.modal-close { position: absolute; top: 12px; right: 16px; border: none; background: none; font-size: 24px; cursor: pointer; color: #694c59; }
+.order-summary { background: #fff8fb; border-radius: 12px; padding: 12px 15px; margin-bottom: 18px; font-size: 14px; }
+.order-summary .row { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; }
+.order-summary .total { border-top: 1px dashed #efb9cd; margin-top: 6px; padding-top: 8px; font-weight: bold; color: #e16c98; }
+.modal-box .feedback-form { box-shadow: none; padding: 0; max-width: none; }
+
+.menu-toggle {
+    display: none; width: 100%; background: #fff; border: none; padding: 14px 20px;
+    font-size: 18px; color: #c85d89; text-align: left; cursor: pointer; box-shadow: 0 3px 10px #ead5df;
+}
+
+@media(max-width:768px) {
+    header { padding: 22px 64px 22px 20px; }
+    header h1 { font-size: 20px; letter-spacing: 1px; }
+    .mobile-bar { display: flex; }
+    .menu-toggle { display: block; flex: 1; box-shadow: none; }
+    .nav-search { display: none; }
+    .account-btn { display: none; }
+    nav { display: none; flex-direction: column; flex-wrap: nowrap; gap: 8px; padding: 12px 20px 18px; }
+    nav.open { display: flex; }
+    nav button { width: 100%; text-align: left; padding: 13px 18px; font-size: 15px; }
+    .nav-dropdown { width: 100%; }
+    .dropdown-menu { position: static; min-width: 0; box-shadow: none; padding: 8px 0 0 16px; }
+    .dropdown-menu button { background: #fceaf1; margin-bottom: 6px; }
+    .toolbar { padding: 12px 14px; }
+    #sortSelect { max-width: 55%; }
+}
+
+/* ===== Font chữ ===== */
+:root { --font-body: 'Be Vietnam Pro', Arial, sans-serif; --font-title: 'Playfair Display', Georgia, serif; --font-logo: 'Great Vibes', 'Dancing Script', cursive; }
+button, input, select, textarea { font-family: inherit; }
+header h1 { font-family: var(--font-title); font-size: 38px; font-weight: 700; letter-spacing: 6px; }
+.logo-sub { font-family: var(--font-logo); font-weight: 400; font-size: 1.35em; letter-spacing: 1px; text-transform: none; }
+h2.title, .banner h2, .detail h2, .product h3, .modal-box h3 { font-family: var(--font-title); }
+@media(max-width:768px) { header h1 { font-size: 22px; letter-spacing: 3px; } }
+
+.product .brand { font-size: 12px; letter-spacing: 2px; color: #a99aa2; margin: 14px 0 -6px; text-transform: uppercase; }
+.field-msg { display: none; color: #d6336c; font-size: 13px; margin-top: -8px; }
+.field-msg.show { display: block; }
+.feedback-form input.input-error { border-color: #e16c98; }
+
+/* ===== Đăng nhập / đơn hàng của tôi ===== */
+.auth-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.auth-tabs button { flex: 1; padding: 10px; border: 1px solid #efb9cd; border-radius: 20px; background: #fff; color: #c75c89; cursor: pointer; font-size: 14px; }
+.auth-tabs button.active { background: #df78a1; border-color: #df78a1; color: #fff; }
+.reg-only { display: none; flex-direction: column; gap: 15px; }
+.my-order { background: #fff8fb; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; font-size: 13px; line-height: 1.6; }
+.my-order .row { display: flex; justify-content: space-between; gap: 10px; }
+.my-order .status { color: #e16c98; font-weight: bold; }
+.my-order .meta { color: #98677d; margin-bottom: 4px; }
+.auth-out { width: 100%; margin-top: 8px; padding: 12px; border: 1px solid #efb9cd; border-radius: 25px; background: #fff; color: #c75c89; cursor: pointer; font-size: 15px; }
+#authUser h4 { color: #c75c89; margin: 16px 0 10px; font-family: var(--font-title); }
+
+/* ===== Ảnh chuyển động ===== */
+.hero { position: relative; height: 420px; border-radius: 20px; overflow: hidden; margin-bottom: 30px; background: linear-gradient(120deg,#f9dce8,#fff0f5); }
+.hero-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1); transition: opacity 1.2s ease, transform 6s ease-out; }
+.hero-slides img.active { opacity: 1; transform: scale(1.08); }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(90,30,60,.55), rgba(90,30,60,.08) 70%); pointer-events: none; }
+.hero-text { position: absolute; z-index: 2; left: 6%; top: 50%; transform: translateY(-50%); max-width: 520px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.hero-text h2 { font-family: var(--font-title); font-size: 36px; margin-bottom: 12px; }
+.hero-text p { margin-bottom: 20px; font-size: 16px; line-height: 1.6; }
+.hero-text button { padding: 12px 28px; border: none; border-radius: 25px; background: #fff; color: #c85d89; font-weight: 600; cursor: pointer; text-shadow: none; transition: 0.3s; }
+.hero-text button:hover { background: #df78a1; color: #fff; }
+.hero-arrow { position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border: none; border-radius: 50%; background: rgba(255,255,255,.75); color: #c85d89; font-size: 26px; line-height: 1; cursor: pointer; }
+.hero-arrow.prev { left: 12px; }
+.hero-arrow.next { right: 12px; }
+.hero-dots { position: absolute; z-index: 3; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+.hero-dots button { width: 10px; height: 10px; border: none; border-radius: 50%; background: rgba(255,255,255,.55); cursor: pointer; padding: 0; transition: 0.3s; }
+.hero-dots button.active { width: 26px; border-radius: 6px; background: #fff; }
+@media(prefers-reduced-motion: reduce) { .hero-slides img { transition: opacity .3s; } .hero-slides img.active { transform: none; } }
+@media(max-width:768px) {
+    .hero { height: 300px; }
+    .hero-text { left: 5%; right: 5%; }
+    .hero-text h2 { font-size: 24px; }
+    .hero-text p { font-size: 14px; margin-bottom: 14px; }
+    .hero-arrow { width: 34px; height: 34px; font-size: 22px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌸 RINNA <span class="logo-sub">Jewelry</span> 🌸</h1>
+    <p>Vẻ đẹp nhỏ xinh - Tỏa sáng theo cách riêng của bạn</p>
+</header>
+
+<button class="cart-btn" onclick="toggleCart(true)" aria-label="Giỏ hàng">🛒<span class="cart-count" id="cartCount">0</span></button>
+<button class="account-btn" onclick="openAccount()" aria-label="Đăng nhập">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+</button>
+
+<div class="mobile-bar">
+    <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Mở menu">☰ Menu</button>
+    <div class="bar-icons">
+        <button onclick="showPage('search')" aria-label="Tìm kiếm">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button onclick="openAccount()" aria-label="Đăng nhập">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+    </div>
+</div>
+
+<nav id="mainNav">
+    <button class="active" onclick="showPage('home',this)">Trang chủ</button>
+    <div class="nav-dropdown" id="jewelryDrop">
+        <button id="jewelryToggle" onclick="toggleDropdown(event)">Trang sức ▾</button>
+        <div class="dropdown-menu">
+            <button onclick="openCategory('necklace')">Dây chuyền</button>
+            <button onclick="openCategory('ring')">Nhẫn</button>
+            <button onclick="openCategory('bracelet')">Vòng tay</button>
+            <button onclick="openCategory('bracelet2')">Lắc tay</button>
+            <button onclick="openCategory('earring')">Bông tai</button>
+        </div>
+    </div>
+    <button class="nav-search" onclick="showPage('search',this)">Tìm kiếm</button>
+    <button onclick="showPage('offers',this)">Ưu đãi</button>
+    <button onclick="showPage('contact',this)">Liên hệ</button>
+    <button onclick="showPage('feedback',this)">Góp ý</button>
+</nav>
+
+<div class="container">
+
+<section id="home" class="page active">
+    <div class="hero" id="hero">
+        <div class="hero-slides" id="heroSlides"></div>
+        <div class="hero-text">
+            <h2>Welcome to RINNA Jewelry 💗</h2>
+            <p>Khám phá thế giới trang sức xinh xắn dành riêng cho bạn.</p>
+            <button onclick="showPage('new')">Khám phá ngay</button>
+        </div>
+        <button class="hero-arrow prev" onclick="moveHero(-1)" aria-label="Ảnh trước">‹</button>
+        <button class="hero-arrow next" onclick="moveHero(1)" aria-label="Ảnh sau">›</button>
+        <div class="hero-dots" id="heroDots"></div>
+    </div>
+
+    <h2 class="title"> TẤT CẢ SẢN PHẨM</h2>
+    <div class="products" id="homeProducts"></div>
+</section>
+
+<section id="search" class="page">
+    <h2 class="title">🔍 TÌM KIẾM SẢN PHẨM</h2>
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Nhập tên trang sức cần tìm..." oninput="searchProduct()">
+    </div>
+    <div class="products" id="searchProducts"></div>
+</section>
+
+<section id="new" class="page">
+    <h2 class="title">✨ SẢN PHẨM YÊU THÍCH ✨</h2>
+
+    <div class="toolbar">
+        <button class="filter-btn" onclick="toggleFilter(true)">Bộ lọc ⚙️</button>
+        <select id="sortSelect" onchange="onSortChange()">
+            <option value="featured">Sản phẩm nổi bật</option>
+            <option value="priceAsc">Giá: Tăng dần</option>
+            <option value="priceDesc">Giá: Giảm dần</option>
+            <option value="bestseller">Bán chạy nhất</option>
+            <option value="popular">Bestseller</option>
+        </select>
+    </div>
+
+    <p class="count" id="newCount"></p>
+    <div class="products" id="newProducts"></div>
+
+    <h2 class="title popular-title" id="popularSection">💖 MẶT HÀNG ƯA CHUỘNG</h2>
+    <div class="products" id="popularProducts"></div>
+</section>
+
+<section id="jewelry" class="page">
+    <h2 class="title" id="jewelryTitle"></h2>
+
+    <div class="toolbar">
+        <button class="filter-btn" onclick="toggleFilter(true)">Bộ lọc ⚙️</button>
+        <select id="sortSelect2" onchange="applyNew()">
+            <option value="featured">Sản phẩm nổi bật</option>
+            <option value="priceAsc">Giá: Tăng dần</option>
+            <option value="priceDesc">Giá: Giảm dần</option>
+            <option value="bestseller">Bán chạy nhất</option>
+        </select>
+    </div>
+
+    <p class="count" id="jewelryCount"></p>
+    <div class="products" id="jewelryProducts"></div>
+</section>
+
+<section id="offers" class="page">
+    <h2 class="title">🎁 ƯU ĐÃI ĐẶC BIỆT</h2>
+    <div class="banner">
+        <h2>SALE UP TO 30% 💗</h2>
+        <p>Giảm giá các mẫu trang sức xinh xắn trong tháng này!</p>
+        <p>✨ Mua 2 sản phẩm giảm 10%</p>
+        <p>✨ Mua 3 sản phẩm giảm 20%</p>
+        <p>✨ Mua 4 tặng 1</p>
+        <p>✨ Miễn phí vận chuyển cho đơn từ 299K</p>
+    </div>
+    <div class="products" id="offerProducts"></div>
+</section>
+
+<section id="contact" class="page">
+    <h2 class="title">💌 THÔNG TIN LIÊN HỆ</h2>
+    <div class="contact">
+        <h2>🌸 RINNA JEWELRY</h2>
+        <p>📍 Địa chỉ: TP. Hồ Chí Minh. </p>
+        <p>📞 Điện thoại: 090.8989.0427</p>
+        <p>📧 Email: RINNAjewelry@gmail.com</p>
+        <p>🕒 Thời gian: 8:00 - 21:00</p>
+        <p>🏡Shop trực tuyến: đường Âu Dương Lân, P3, Q8</p>
+        <p>💗 Cảm ơn bạn đã ghé thăm cửa hàng của rinna jewelry!</p>
+    </div>
+</section>
+
+<section id="feedback" class="page">
+    <h2 class="title">💬 GÓP Ý CỦA KHÁCH HÀNG</h2>
+    <form class="feedback-form" id="feedbackForm">
+        <input type="text" name="name" placeholder="Hãy cho shop biết tên của bạn nhé" required>
+        <select name="rating">
+            <option value="5">⭐⭐⭐⭐⭐ Rất hài lòng</option>
+            <option value="4">⭐⭐⭐⭐ Hài lòng</option>
+            <option value="3">⭐⭐⭐ Bình thường</option>
+            <option value="2">⭐⭐ Chưa hài lòng</option>
+            <option value="1">⭐ Không hài lòng</option>
+        </select>
+        <textarea name="message" rows="5" placeholder="Hãy nhập góp ý của bạn..." required></textarea>
+        <button type="submit" id="sendBtn">Gửi góp ý 💗</button>
+    </form>
+</section>
+
+<section id="detail" class="page">
+    <h2 class="title">CHI TIẾT SẢN PHẨM</h2>
+    <div id="detailContent"></div>
+</section>
+
+</div>
+
+<footer>
+    <p>🌸 <b style="letter-spacing:3px">RINNA</b> <span class="logo-sub" style="font-size:24px">Jewelry</span> 🌸</p>
+    <p>© 2026 - Website trang sức phụ kiện RINNA</p>
+    <p>Cám ơn đã xem và hẹn gặp lại 💗</p>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- Bảng lọc -->
+<aside class="filter-drawer" id="filterDrawer">
+    <div class="drawer-head"><button onclick="toggleFilter(false)">✕</button></div>
+    <div class="drawer-body">
+        <h3>Lọc theo giá</h3>
+        <label><input type="checkbox" class="price-filter" data-min="0" data-max="200000" onchange="applyNew()"> Dưới 200.000đ</label>
+        <label><input type="checkbox" class="price-filter" data-min="200000" data-max="350000" onchange="applyNew()"> 200.000đ - 349.000đ</label>
+        <label><input type="checkbox" class="price-filter" data-min="350000" data-max="550000" onchange="applyNew()"> 350.000đ - 549.000đ</label>
+        <label><input type="checkbox" class="price-filter" data-min="550000" data-max="999999999" onchange="applyNew()"> Trên 550.000đ</label>
+    </div>
+</aside>
+
+<!-- Giỏ hàng -->
+<aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head">
+        <h3>🛒 Giỏ hàng</h3>
+        <button onclick="toggleCart(false)">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+        <p>Tạm tính: <b id="cartTotal">0đ</b></p>
+        <p class="note">🚚 Miễn phí vận chuyển cho đơn từ 299.000đ</p>
+        <button class="buy-btn" id="cartBuyBtn" onclick="openCheckout()">Mua hàng</button>
+    </div>
+</aside>
+
+<!-- Đăng nhập / Đăng ký / Đơn hàng của tôi -->
+<div class="modal" id="authModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeAuth()">✕</button>
+        <h3 id="authTitle">👤 Tài khoản</h3>
+        <p class="account-hello" id="authMsg"></p>
+
+        <div id="authGuest">
+            <div class="auth-tabs">
+                <button type="button" id="tabLogin" class="active" onclick="authTab('login')">Đăng nhập</button>
+                <button type="button" id="tabReg" onclick="authTab('register')">Đăng ký</button>
+            </div>
+            <form class="feedback-form" id="authForm">
+                <div class="reg-only" id="regFields">
+                    <input type="text" id="authName" name="name" placeholder="Họ và tên">
+                    <input type="tel" id="authPhone" name="phone" placeholder="Số điện thoại">
+                    <input type="text" id="authAddress" name="address" placeholder="Địa chỉ nhận hàng">
+                </div>
+                <input type="text" inputmode="email" autocomplete="email" name="email" placeholder="Email" required>
+                <input type="password" autocomplete="current-password" name="password" placeholder="Mật khẩu (ít nhất 6 ký tự)" required>
+                <button type="submit" id="authBtn">Đăng nhập 💗</button>
+            </form>
+        </div>
+
+        <div id="authUser" style="display:none">
+            <div class="order-summary" id="authProfile"></div>
+            <h4>📦 Đơn hàng của tôi</h4>
+            <div id="myOrders"></div>
+            <button type="button" class="auth-out" onclick="logoutAuth()">Đăng xuất</button>
+        </div>
+    </div>
+</div>
+
+<!-- Tài khoản -->
+<div class="modal" id="accountModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeAccount()">✕</button>
+        <h3>👤 Tài khoản của bạn</h3>
+        <p class="account-hello" id="accountHello"></p>
+        <form class="feedback-form" id="accountForm">
+            <input type="text" name="name" placeholder="Họ và tên" required>
+            <input type="tel" name="phone" placeholder="Số điện thoại" required>
+            <input type="text" name="address" placeholder="Địa chỉ nhận hàng">
+            <input type="email" name="email" placeholder="Email của bạn (bắt buộc)">
+            <button type="submit">Lưu thông tin 💗</button>
+            <button type="button" class="ghost" id="logoutBtn" onclick="logoutAccount()">Đăng xuất</button>
+        </form>
+    </div>
+</div>
+
+<!-- Đặt hàng thành công -->
+<div class="modal" id="orderDone">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeOrderDone()">✕</button>
+        <h3>🎉 Đặt hàng thành công</h3>
+        <div class="order-summary" id="orderDoneBody"></div>
+        <button class="btn-buy" onclick="closeOrderDone()">Tiếp tục mua sắm</button>
+    </div>
+</div>
+
+<!-- Xác nhận đặt hàng -->
+<div class="modal" id="checkoutModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeCheckout()">✕</button>
+        <h3>📦 Xác nhận đơn hàng</h3>
+        <div class="order-summary" id="orderSummary"></div>
+        <form class="feedback-form" id="orderForm">
+            <input type="text" name="name" placeholder="Họ và tên người nhận" required>
+            <input type="tel" name="phone" placeholder="Số điện thoại" required>
+            <input type="text" name="address" placeholder="Địa chỉ nhận hàng" required>
+            <input type="text" inputmode="email" autocomplete="email" name="email" placeholder="Email của bạn">
+            <small class="field-msg" id="orderEmailMsg">Hãy nhập email để tiếp tục nhé!</small>
+            <textarea name="note" rows="3" placeholder="Ghi chú (không bắt buộc)"></textarea>
+            <button type="submit" id="orderBtn">Đặt hàng 💗</button>
+        </form>
+    </div>
+</div>
+
+<script>
+const products = [
+{
+    id:1,
+    name:"Dây chuyền ngọc trai",
+    price:179000,
+    oldPrice:200000,
+    image:"images/anh2.jgp",
+    description:"Dây chuyền ngọc trai thanh lịch, thiết kế tinh tế, phù hợp làm quà tặng, dễ phối đồ đi làm đi tiệc.",
+    material:"Hợp kim cao cấp mạ vàng 18k, đá CZ, kích thước 17-20cm, Không rỉ, không dị ứng da.",
+    sizes:["17cm","18cm","19cm","20cm"],
+    category:"New"
+},
+{
+    id:2,
+    name:"Nhẫn bông tuyết",
+    price:279000,
+    oldPrice:310000,
+    image:"images/anh9.jpg",
+    description:"Nhẫn thiết kế tinh tế, kiểu dáng trẻ trung, dễ phối cùng nhiều phong cách.",
+    sizes:["Size 10","Size 12","Size 14","Size 16"],
+    category:"New"
+},
+{
+    id:3,
+    name:"Bông tai ngọc trai",
+    price:129000,
+    image:"images/anh1.jpg",
+    description:"Bông tai ngọc trai sang trọng, nhỏ gọn và nữ tính.",
+    sizes:["Free size"],
+    category:"Hot"
+},
+{
+    id:4,
+    name:"Vòng tay ngọc châu",
+    price:300000,
+    oldPrice:400000,
+    image:"images/anh10.jpg",
+    description:"Vòng tay phong cách Hàn Quốc, phù hợp làm quà tặng.",
+    policy:"Freeship cho đơn hàng trên 299k. Đổi trả trong 7 ngày nếu sản phẩm có vấn đề.",
+    sizes:["15cm","16cm","17cm"],
+    category:"New"
+},
+{
+    id:5,
+    name:"Dây chuyền trái tim",
+    price:159000,
+    oldPrice:200000,
+    image:"images/anh3.jgp",
+    description:"Mặt dây chuyền trái tim dễ thương, mang phong cách nhẹ nhàng.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Hot"
+},
+{
+    id:6,
+    name:"Nhẫn đính đá",
+    price:149000,
+    image:"images/anh11.jpg",
+    description:"Nhẫn có thiết kế thanh mảnh, tinh tế với. Điểm nhấn là viên đá chủ tròn ở trung tâm, được kết hợp cùng 2 viên đá nhỏ hai bên tạo hiệu ứng lấp lánh. Kiểu dáng nhẹ nhàng, nữ tính, tôn lên vẻ đẹp mềm mại của đôi bàn tay. Thiết kế tối giản nhưng vẫn toát lên nét sang trọng và quý phái.",
+    sizes:["Size 10","Size 12","Size 14","Size 16"],
+    category:"New"
+},
+{
+    id:7,
+    name:"Lắc tay 4 cánh",
+    price:199000,
+    oldPrice:250000,
+    image:"images/anh4.jgp",
+    description:"Có hình cỏ 4 lá, mang phong cách nhẹ nhàng, đơn giản.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Hot"
+},
+{
+    id:8,
+    name:"Bông tai đại dương",
+    price:379000,
+    oldPrice:400000,
+    image:"images/anh5.jgp",
+    description:"Mang cảm giác quý phái, sang trọng, màu sắc mát mẻ.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"New"
+},
+{
+    id:9,
+    name:"Lắc tay nơ hồng",
+    price:220000,
+    oldPrice:350000,
+    image:"images/anh6.jgp",
+    description:"Điểm nhấn là thiết kế hình chiếc nơ đính kim cương hồng, tạo cảm giác mềm mại, làm trang sức đeo hàng ngày.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Bestseller"
+},
+{
+    id:10,
+    name:"Lắc tay tình yêu",
+    price:139000,
+    oldPrice:179000,
+    image:"images/anh7.jgp",
+    description:"Lắc tay trang trí hình trái tim kết hợp sự nhẹ nhàng của chữ love. Có thể dùng để tặng quà.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Bestseller"
+},
+{
+    id:11,
+    name:"Bông tai xoắn ốc",
+    price:149000,
+    oldPrice:199000,
+    image:"images/anh8.jgp",
+    description:"Mang vẻ đẹp thanh lịch và nữ tính, bộ sưu tậpbông tai đính đá là sự kết hợp hài hòa giữa thiết kế tinh xảo và hiệu ứng lấp lánh đầy cuốn hút.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Hot"
+},
+{
+    id:12,
+    name:"Bông tai ánh sao",
+    price:139000,
+    oldPrice:179000,
+    image:"images/anh12.jpg",
+    description:"Bông tai dáng ngôi sao năm cánh nhỏ xinh, được bao bọc bởi viền kim loại sáng bóng. Phần đá trung tâm màu trắng ánh xanh tạo hiệu ứng dịu nhẹ, tựa ánh sáng lung linh của những vì sao. Thiết kế tối giản nhưng đáng yêu, dễ dàng kết hợp với nhiều phong cách thời trang.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Bestseller"
+},
+{
+    id:13,
+    name:"bông tai bướm xanh",
+    price:320000,
+    oldPrice:350000,
+    image:"images/anh13.jpg",
+    description:"Đôi bông tai lấy cảm hứng từ hình ảnh cánh bướm mềm mại, với phần cánh đính đá xanh pastel tạo hiệu ứng ánh xà cừ nhẹ nhàng. Điểm nhấn là viên đá trắng lấp lánh ở thân bướm cùng viên ngọc trai tròn thả rủ phía dưới, mang đến vẻ đẹp ngọt ngào và thanh thoát.",
+    material:" Bạc S925., chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Bestseller"
+},
+{
+    id:14,
+    name:"bông tai lá kim ",
+    price:179000,
+    oldPrice:259000,
+    image:"images/anh14.jpg",
+    description:"Đôi bông tai dạng vòng nhỏ với thiết kế uốn cong mềm mại, điểm xuyết những hạt ngọc trai trắng li ti chạy dọc theo thân vòng. Sự kết hợp giữa sắc vàng ấm áp và ánh ngọc trai óng mượt tạo nên vẻ đẹp cổ điển, tinh tế nhưng vẫn trẻ trung và hiện đại.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Hot"
+},
+{
+    id:15,
+    name:"Dây chuyền bướm đá xanh aquamarine ",
+    price:450000,
+    oldPrice:520000,
+    image:"images/anh15.jpg",
+    description:"Dây chuyền bạc với mặt hình cánh bướm xanh pha lê đầy cuốn hút. Từng cánh bướm được tạo hình mềm mại, đính đá xanh trong suốt kết hợp viền đá trắng lấp lánh. Hình ảnh cánh bướm tượng trưng cho sự tự do, vẻ đẹp thanh xuân và sự chuyển mình đầy sức sống. Một thiết kế ngọt ngào, nữ tính, thích hợp làm điểm nhấn cho những bộ trang phục thanh lịch.",
+    material:"Kim loại hỗn hợp mạ 18k, Bạc S925, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Hot"
+},
+{
+    id:16,
+    name:"Dây chuyền pha lê xanh ",
+    price:199000,
+    oldPrice:250000,
+    image:"images/anh16.jpg",
+    description:"Dây chuyền bạc thanh mảnh kết hợp mặt đá xanh trong suốt dáng giọt nước. Viên đá được chế tác tinh tế, bắt sáng tự nhiên, mang đến vẻ đẹp dịu dàng, thuần khiết và thanh thoát. Thiết kế tối giản nhưng vẫn đủ nổi bật để tạo điểm nhấn cho vùng cổ.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng, đá CZ xanh nhạt.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Hot"
+},
+{
+    id:17,
+    name:"Dây chuyền ánh trăng  ",
+    price:479000,
+    oldPrice:510000,
+    image:"images/anh17.jpg",
+    description:"Dây chuyền bạc với thiết kế mặt trăng ôm lấy viên đá tròn ánh xanh huyền ảo. Những chi tiết đá nhỏ đính xung quanh tạo hiệu ứng lấp lánh như ánh sao, gợi lên vẻ đẹp mộng mơ, huyền bí và đầy cuốn hút.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"New"
+},
+{
+    id:18,
+    name:"Nhẫn đôi đá quý",
+    price:600000,
+    oldPrice:699000,
+    image:"images/anh18.jpg",
+    description:"Nhẫn bạc kiểu dáng mảnh, bề mặt sáng bóng, trang trí họa tiết nhỏ cùng viên đá màu xanh và hồng. Phần lòng nhẫn có thể khắc tên hoặc ngày kỷ niệm.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"New"
+},
+{
+    id:19,
+    name:"Nhẫn đôi phỉ thúy lam ",
+    price:728000,
+    oldPrice:789000,
+    image:"images/anh19.jpg",
+    description:"Bộ nhẫn đôi với thiết kế thanh lịch, một chiếc nổi bật với viên đá xanh ở trung tâm, chiếc còn lại có viên đá xanh nhỏ tạo điểm nhấn.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Hot"
+},
+{
+    id:20,
+    name:"Nhẫn đôi kim cương",
+    price:650000,
+    oldPrice:700000,
+    image:"images/anh20.jpg",
+    description:"Một món trang sức nhỏ xinh nhưng đủ để tạo nên dấu ấn riêng, đồng thời là món quà ý nghĩa dành tặng người thương trong những dịp đặc biệt.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Yêu thích"
+},
+{
+    id:21,
+    name:"Nhẫn đôi Disney ",
+    price:700000,
+    oldPrice:820000,
+    image:"images/anh21.jpg",
+    description:"Thiết kế tinh tế của 2 chiếc nhẫn, hiện đại với những họa tiết được chế tác tỉ mỉ, kết hợp đá thạch anh hồng tạo điểm nhấn nổi bật như bước ra từ truyện cổ tích, Một cặp nhẫn – Hai người – Một câu chuyện tình yêu.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Bestseller"
+},
+{
+    id:22,
+    name:"Nhẫn đôi trái tim ",
+    price:520000,
+    oldPrice:589000,
+    image:"images/anh22.jpg",
+    description:"Hai chiếc nhẫn có thiết kế tương đồng, trên thân nhẫn khắc họa tiết ngôi sao, kết hợp viên đá trái tim màu hồng và xanh.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"New"
+},
+{
+    id:23,
+    name:"Vòng thiên kim",
+    price:835000,
+    oldPrice:900000,
+    image:"images/anh23.jpg",
+    description:"Vòng tay thanh mảnh với các hạt bạc hình cầu được chạm khắc hoa văn nổi tinh xảo. Những chi tiết bi bạc xen kẽ tạo hiệu ứng chuyển động duyên dáng, mang nét đẹp cổ điển pha chút hoài niệm nhưng vẫn rất hiện đại..",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Bestseller"
+},
+{
+    id:24,
+    name:"Vòng quý nữ ",
+    price:810000,
+    oldPrice:989000,
+    image:"images/anh24.jpg",
+    description:"Lấy cảm hứng từ vẻ đẹp dịu dàng của thiên nhiên và những điều lãng mạn, bộ sưu tập là sự kết hợp tinh tế giữa sắc bạc ánh kim.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Yêu thích"
+},
+{
+    id:25,
+    name:"Lắc tay couple",
+    price:199000,
+    oldPrice:250000,
+    image:"images/anh25.jpg",
+    description:"Không cầu kỳ chi tiết, cặp lắc tay giữ trọn nét thanh lịch với đường nét trơn gọn, dễ đeo hằng ngày và hợp với nhiều phong cách trang phục cho cả nam lẫn nữ.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Hot"
+},
+{
+    id:26,
+    name:"Lắc tay khắc chữ ",
+    price:300000,
+    image:"images/anh26.png",
+    description:"Mang vẻ đẹp thanh lịch và đơn giản, bộ sưu tập lắc tay bạc này là sự kết hợp hài hòa tượng trưng cho cặp đôi.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Yêu thích"
+},
+{
+    id:27,
+    name:"Vòng tay hoa mai",
+    price:215000,
+    oldPrice:179000,
+    image:"images/anh27.jpg",
+    description:"Chiếc vòng tay mang vẻ đẹp tinh khôi với thiết kế cành hoa nhỏ nở rộ trên nền bạc thanh mảnh. Những bông hoa được tạo hình mềm mại, điểm xuyết nhụy sáng tinh tế, kết hợp cùng đường nét uốn cong tự nhiên. Một thiết kế tối giản nhưng đầy chất thơ, dành cho những cô gái yêu thích vẻ đẹp dịu dàng và nữ tính.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Hot"
+},
+{
+    id:28,
+    name:"Vòng tay chạm khắc ",
+    price:268000,
+    oldPrice:300000,
+    image:"images/anh28.jpg",
+    description:"Vòng tay bạc với thiết kế dạng xoắn mềm mại, điểm xuyết họa tiết hoa văn chạm khắc tinh xảo kết hợp đá quý xanh. Bề mặt sáng bóng kết hợp những đường nét cổ điển tạo nên vẻ đẹp thanh lịch, sang trọng và đầy nữ tính.",
+    material:"Kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng.",
+    sizes:["40cm","45cm","50cm"],
+    category:"Yêu thích"
+},
+];
+
+// Ngày thêm, số đã bán, tồn kho 
+const extraInfo = {
+    1: { date: "2026-11-20", sold: 120, stock: 30 },
+    2: { date: "2026-11-25", sold: 85,  stock: 50 },
+    3: { date: "2026-10-10", sold: 200, stock: 15 },
+    4: { date: "2026-12-01", sold: 60,  stock: 80 },
+    5: { date: "2026-09-15", sold: 150, stock: 45 },
+    6: { date: "2026-12-05", sold: 40,  stock: 60 }
+};
+// Sản phẩm nào chưa có trong extraInfo sẽ dùng giá trị mặc định (tồn kho 20). Sửa số thật ở bảng trên.
+products.forEach(p => Object.assign(p, { date: "2026-12-01", sold: 0, stock: 20 }, extraInfo[p.id]));
+
+// PHÂN LOẠI ĐÚNG TỪNG SẢN PHẨM
+// necklace = Dây chuyền | ring = Nhẫn
+// bracelet = Vòng tay | bracelet2 = Lắc tay | earring = Bông tai
+const typeMap = {
+    // Dây chuyền
+    1: "necklace",
+    5: "necklace",
+    15: "necklace",
+    16: "necklace",
+    17: "necklace",
+
+    // Nhẫn
+    2: "ring",
+    6: "ring",
+    18: "ring",
+    19: "ring",
+    20: "ring",
+    21: "ring",
+    22: "ring",
+
+    // Bông tai
+    3: "earring",
+    8: "earring",
+    11: "earring",
+    12: "earring",
+    13: "earring",
+    14: "earring",
+
+    // Vòng tay
+    4: "bracelet",
+    23: "bracelet",
+    24: "bracelet",
+    27: "bracelet",
+    28: "bracelet",
+
+    // Lắc tay
+    7: "bracelet2",
+    9: "bracelet2",
+    10: "bracelet2",
+    25: "bracelet2",
+    26: "bracelet2"
+};
+
+// Gán loại theo ID cho toàn bộ sản phẩm để lọc danh mục chính xác.
+products.forEach(p => {
+    p.type = typeMap[p.id] || p.type;
+});
+
+const getP = id => products.find(p => p.id === id);
+
+// Nếu ảnh ghi đuôi .jgp (gõ nhầm) mà không tải được thì thử lại với .jpg
+function fixImg(img) {
+    if (img.dataset.retry) return;
+    img.dataset.retry = "1";
+    img.src = img.src.replace(/\.jgp$/i, ".jpg");
+}
+let lastPage = "home";
+let lastScroll = 0;
+
+function formatPrice(price) {
+    return price.toLocaleString("vi-VN") + "đ";
+}
+
+function priceHTML(p) {
+    const old = p.oldPrice && p.oldPrice > p.price
+        ? `<del class="old">${formatPrice(p.oldPrice)}</del>` : "";
+    return `${formatPrice(p.price)}${old}`;
+}
+
+function renderProducts(list, elementId) {
+    const container = document.getElementById(elementId);
+    if (!list.length) {
+        container.innerHTML = "<p style='text-align:center;grid-column:1/-1'>Không tìm thấy sản phẩm nào 💦</p>";
+        return;
+    }
+    container.innerHTML = list.map(p => `
+        <div class="product" onclick="showDetail(${p.id})">
+            <img src="${p.image}" alt="${p.name}" onerror="fixImg(this)">
+            <p class="brand">${p.brand || "RINNA"}</p>
+            <h3>${p.name}</h3>
+            <p class="price">${priceHTML(p)}</p>
+            <button class="detail-btn">Xem ngay</button>
+        </div>
+    `).join("");
+}
+
+function showDetail(id) {
+    const p = getP(id);
+    const active = document.querySelector(".page.active");
+    if (active && active.id !== "detail") {
+        lastPage = active.id;
+        lastScroll = window.scrollY;
+    }
+
+    document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+    document.getElementById("detail").classList.add("active");
+
+    const inStock = p.stock > 0;
+
+    document.getElementById("detailContent").innerHTML = `
+        <div class="detail">
+            <div class="detail-media">
+                <img src="${p.image}" alt="${p.name}" onerror="fixImg(this)">
+                <button class="share-btn" onclick="shareProduct(${p.id})">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+                    Chia sẻ sản phẩm
+                </button>
+            </div>
+            <div>
+                <h2>${p.name}</h2>
+                <p class="price">${priceHTML(p)}</p>
+                <p><b>Thông tin:</b> ${p.description}</p>
+                <p><b>Chất liệu:</b> ${p.material || "Bạc 925, kim loại hỗn hợp mạ 18k, chống nước, chống rỉ, không dị ứng."}</p>
+                <p><b>Tồn kho:</b> ${inStock ? "Còn " + p.stock + " sản phẩm" : "Hết hàng"}</p>
+                ${p.policy ? `<p><b>Quyền lợi khách hàng:</b> ${p.policy}</p>` : "<p><b>Quyền lợi khách hàng:</b> Khui hàng có video, hỗ trợ đổi trả trong 3 ngày</p>"}
+                <p><b>Thương hiệu:</b> ${p.brand || "Rinna Jewelry"}</p>
+
+                <div class="action-row">
+                    <button class="btn-cart" ${inStock ? "" : "disabled"} onclick="addToCart(${p.id})">🛒 Thêm vào giỏ</button>
+                    <button class="btn-buy" ${inStock ? "" : "disabled"} onclick="buyNow(${p.id})">Mua ngay</button>
+                </div>
+                <button class="back" onclick="goBack()" aria-label="Quay lại" title="Quay lại">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                </button>
+            </div>
+        </div>
+    `;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ===== Menu + chuyển trang ===== */
+function toggleMenu() {
+    const open = document.getElementById("mainNav").classList.toggle("open");
+    document.getElementById("menuToggle").textContent = open ? "✕ Đóng" : "☰ Menu";
+}
+
+function closeMenu() {
+    document.getElementById("mainNav").classList.remove("open");
+    document.getElementById("jewelryDrop").classList.remove("open");
+    document.getElementById("menuToggle").textContent = "☰ Menu";
+}
+
+let currentType = "necklace";
+const typeNames = { necklace: "Dây chuyền", ring: "Nhẫn", bracelet: "Vòng tay", bracelet2: "Lắc tay", earring: "Bông tai" };
+
+function toggleDropdown(e) {
+    e.stopPropagation();
+    document.getElementById("jewelryDrop").classList.toggle("open");
+}
+
+document.addEventListener("click", e => {
+    if (!e.target.closest(".nav-dropdown")) {
+        document.getElementById("jewelryDrop").classList.remove("open");
+    }
+});
+
+function openCategory(type) {
+    currentType = type;
+    document.querySelectorAll(".price-filter").forEach(c => c.checked = false);
+    document.getElementById("sortSelect2").value = "featured";
+    document.getElementById("jewelryTitle").textContent = "💎 " + typeNames[type].toUpperCase();
+
+    showPage("jewelry");
+    document.getElementById("jewelryToggle").classList.add("active");
+}
+
+function goBack() {
+    showPage(lastPage, null, true);
+    window.scrollTo(0, lastScroll);
+}
+
+async function shareProduct(id) {
+    const p = getP(id);
+    const url = location.href.split("#")[0] + "#sp" + id;
+    const data = { title: p.name + " - Rinna Jewelry", text: p.name + " chỉ " + formatPrice(p.price), url };
+
+    if (navigator.share) {
+        try { await navigator.share(data); } catch (e) {}
+        return;
+    }
+    try {
+        await navigator.clipboard.writeText(url);
+        showToast("Đã sao chép link sản phẩm 💗");
+    } catch (e) {
+        prompt("Sao chép link sản phẩm này nhé:", url);
+    }
+}
+
+function showPage(pageId, button, keepScroll) {
+    closeMenu();
+    if (!keepScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+    document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active"));
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll("nav button").forEach(btn => {
+            if (btn.getAttribute("onclick").includes("'" + pageId + "'")) btn.classList.add("active");
+        });
+    }
+
+    if (pageId === "new" || pageId === "jewelry") applyNew();
+}
+
+function searchProduct() {
+    const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+    renderProducts(products.filter(p => p.name.toLowerCase().includes(keyword)), "searchProducts");
+}
+
+/* ===== Bộ lọc + sắp xếp ===== */
+function toggleFilter(open) {
+    document.getElementById("filterDrawer").classList.toggle("show", open);
+    document.getElementById("overlay").classList.toggle("show", open);
+}
+
+function onSortChange() {
+    applyNew();
+    if (document.getElementById("sortSelect").value === "popular") {
+        document.getElementById("popularSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+
+function applyNew() {
+    const onJewelry = document.getElementById("jewelry").classList.contains("active");
+    let list = onJewelry
+        ? products.filter(p => p.type === currentType)
+        : products.filter(p => p.category === "Yêu thích");
+
+    const ranges = [...document.querySelectorAll(".price-filter:checked")];
+    if (ranges.length) {
+        list = list.filter(p => ranges.some(r => p.price >= +r.dataset.min && p.price < +r.dataset.max));
+    }
+
+    const sorters = {
+        featured:   (a, b) => a.id - b.id,
+        priceAsc:   (a, b) => a.price - b.price,
+        priceDesc:  (a, b) => b.price - a.price,
+        nameAsc:    (a, b) => a.name.localeCompare(b.name, "vi"),
+        nameDesc:   (a, b) => b.name.localeCompare(a.name, "vi"),
+        oldest:     (a, b) => new Date(a.date) - new Date(b.date),
+        newest:     (a, b) => new Date(b.date) - new Date(a.date),
+        bestseller: (a, b) => b.sold - a.sold,
+        popular:    (a, b) => a.id - b.id
+    };
+    list.sort(sorters[document.getElementById(onJewelry ? "sortSelect2" : "sortSelect").value]);
+
+    renderProducts(list, onJewelry ? "jewelryProducts" : "newProducts");
+    document.getElementById(onJewelry ? "jewelryCount" : "newCount").textContent = list.length + " sản phẩm";
+}
+
+/* ===== Giỏ hàng ===== */
+const CART_KEY = "pinkyCart";
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { cart = []; }
+cart = cart.filter(i => getP(i.id));
+
+function saveCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+    renderCart();
+}
+
+function showToast(msg) {
+    const t = document.createElement("div");
+    t.className = "toast";
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2200);
+}
+
+function closeAll() {
+    toggleFilter(false);
+    toggleCart(false);
+}
+
+function toggleCart(open) {
+    document.getElementById("cartDrawer").classList.toggle("show", open);
+    document.getElementById("overlay").classList.toggle("show", open);
+}
+
+function addToCart(id, silent) {
+    const p = getP(id);
+    const size = "";
+    const qty = 1;
+
+    const exist = cart.find(i => i.id === id && i.size === size);
+    const total = (exist ? exist.qty : 0) + qty;
+    if (total > p.stock) {
+        showToast("Chỉ còn " + p.stock + " sản phẩm trong kho 💦");
+        return false;
+    }
+    if (exist) exist.qty = total;
+    else cart.push({ id, size, qty });
+
+    saveCart();
+    if (!silent) showToast("Đã thêm vào giỏ hàng 💗");
+    return true;
+}
+
+function buyNow(id) {
+    if (addToCart(id, true)) openCheckout();
+}
+
+function changeQty(index, delta) {
+    const item = cart[index];
+    const qty = item.qty + delta;
+    if (qty < 1) return;
+    if (qty > getP(item.id).stock) {
+        showToast("Chỉ còn " + getP(item.id).stock + " sản phẩm trong kho 💦");
+        return;
+    }
+    item.qty = qty;
+    saveCart();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    saveCart();
+}
+
+function cartTotal() {
+    return cart.reduce((sum, i) => sum + getP(i.id).price * i.qty, 0);
+}
+
+function renderCart() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    const badge = document.getElementById("cartCount");
+    badge.textContent = count;
+    badge.style.display = count ? "block" : "none";
+
+    const box = document.getElementById("cartItems");
+    if (!cart.length) {
+        box.innerHTML = "<p class='cart-empty'>Giỏ hàng đang trống 🌸</p>";
+    } else {
+        box.innerHTML = cart.map((i, idx) => {
+            const p = getP(i.id);
+            return `
+            <div class="cart-item">
+                <img src="${p.image}" alt="${p.name}" onerror="fixImg(this)">
+                <div class="info">
+                    <b>${p.name}</b>
+                    ${i.size ? `<small>Size: ${i.size}</small>` : ""}
+                    <span class="price" style="font-size:15px;margin:0">${formatPrice(p.price)}</span><br>
+                    <div class="qty-box">
+                        <button onclick="changeQty(${idx},-1)">−</button>
+                        <span>${i.qty}</span>
+                        <button onclick="changeQty(${idx},1)">+</button>
+                    </div>
+                </div>
+                <button class="remove-item" onclick="removeItem(${idx})" aria-label="Xóa">✕</button>
+            </div>`;
+        }).join("");
+    }
+
+    document.getElementById("cartTotal").textContent = formatPrice(cartTotal());
+    document.getElementById("cartBuyBtn").disabled = !cart.length;
+}
+
+/* ===== Tài khoản (lưu trên thiết bị của khách) ===== */
+const ACCOUNT_KEY = "pinkyAccount";
+let account = null;
+try { account = JSON.parse(localStorage.getItem(ACCOUNT_KEY)); } catch (e) { account = null; }
+
+function openAccount() {
+    if (SHEET_URL) { openAuth(); return; }
+    closeMenu();
+    closeAll();
+
+    const f = document.getElementById("accountForm");
+    f.elements["name"].value = account ? account.name : "";
+    f.elements["phone"].value = account ? account.phone : "";
+    f.elements["address"].value = account ? (account.address || "") : "";
+    f.elements["email"].value = account ? (account.email || "") : "";
+
+    document.getElementById("accountHello").textContent = account
+        ? "Xin chào " + account.name + " 💗 Thông tin này được lưu trên thiết bị của bạn và tự điền khi đặt hàng."
+        : "Lưu thông tin của bạn để lần sau đặt hàng nhanh hơn nhé.";
+    document.getElementById("logoutBtn").style.display = account ? "block" : "none";
+
+    document.getElementById("accountModal").classList.add("show");
+}
+
+function closeAccount() {
+    document.getElementById("accountModal").classList.remove("show");
+}
+
+function logoutAccount() {
+    account = null;
+    try { localStorage.removeItem(ACCOUNT_KEY); } catch (e) {}
+    closeAccount();
+    showToast("Đã đăng xuất 🌸");
+}
+
+document.getElementById("accountForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const f = e.target;
+    const phone = f.elements["phone"].value.replace(/[\s.\-]/g, "");
+
+    if (!/^(0|\+84)\d{9,10}$/.test(phone)) {
+        alert("Số điện thoại chưa đúng, bạn kiểm tra lại nhé 💦");
+        return;
+    }
+
+    account = {
+        name: f.elements["name"].value.trim(),
+        phone: f.elements["phone"].value.trim(),
+        address: f.elements["address"].value.trim(),
+        email: f.elements["email"].value.trim()
+    };
+    try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account)); } catch (err) {}
+    closeAccount();
+    showToast("Đã lưu thông tin tài khoản 💗");
+});
+
+/* ===== Đặt hàng ===== */
+function openCheckout() {
+    if (!cart.length) return;
+    if (SHEET_URL && !session) {
+        pendingCheckout = true;
+        openAuth("Hãy đăng nhập để tiếp tục nhé!");
+        return;
+    }
+    closeAll();
+    document.getElementById("orderEmailMsg").classList.remove("show");
+
+    document.getElementById("orderSummary").innerHTML =
+        cart.map(i => {
+            const p = getP(i.id);
+            return `<div class="row"><span>${p.name}${i.size ? " (" + i.size + ")" : ""} x${i.qty}</span><span>${formatPrice(p.price * i.qty)}</span></div>`;
+        }).join("") +
+        `<div class="row total"><span>Tổng cộng</span><span>${formatPrice(cartTotal())}</span></div>`;
+
+    if (account) {
+        const f = document.getElementById("orderForm");
+        if (!f.elements["name"].value) f.elements["name"].value = account.name;
+        if (!f.elements["phone"].value) f.elements["phone"].value = account.phone;
+        if (!f.elements["address"].value) f.elements["address"].value = account.address || "";
+        if (!f.elements["email"].value) f.elements["email"].value = account.email || "";
+    }
+
+    const of = document.getElementById("orderForm");
+    of.elements["email"].readOnly = !!(SHEET_URL && session);
+    if (SHEET_URL && session) {
+        if (!of.elements["name"].value) of.elements["name"].value = session.user.name || "";
+        if (!of.elements["phone"].value) of.elements["phone"].value = session.user.phone || "";
+        if (!of.elements["address"].value) of.elements["address"].value = session.user.address || "";
+        of.elements["email"].value = session.user.email;
+    }
+
+    document.getElementById("checkoutModal").classList.add("show");
+}
+
+function closeCheckout() {
+    document.getElementById("checkoutModal").classList.remove("show");
+}
+
+/* ===== Gửi mail (Formspree) + bong bóng ===== */
+const FORMSPREE_URL = "https://formspree.io/f/xljbozzw";
+
+function showThankBubble(title, message) {
+    for (let i = 0; i < 25; i++) {
+        const b = document.createElement("div");
+        const size = 15 + Math.random() * 40;
+        b.className = "mini-bubble";
+        b.style.width = b.style.height = size + "px";
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.animationDuration = (3 + Math.random() * 3) + "s";
+        b.style.animationDelay = (Math.random() * 1) + "s";
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 7000);
+    }
+
+    const bubble = document.createElement("div");
+    bubble.className = "thank-bubble";
+    bubble.innerHTML = `<div class="emoji">💗</div><h3>${title}</h3><p>${message}</p>`;
+    document.body.appendChild(bubble);
+    setTimeout(() => bubble.classList.add("show"), 50);
+    setTimeout(() => {
+        bubble.classList.remove("show");
+        setTimeout(() => bubble.remove(), 500);
+    }, 3800);
+}
+
+document.getElementById("feedbackForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = document.getElementById("sendBtn");
+    btn.disabled = true;
+    btn.textContent = "Đang gửi...";
+
+    try {
+        const res = await fetch(FORMSPREE_URL, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { "Accept": "application/json" }
+        });
+        if (res.ok) {
+            form.reset();
+            showThankBubble("Cảm ơn bạn!", "Rinna đã nhận được góp ý, cảm ơn và hẹn gặp lại 🌸");
+        } else {
+            alert("Gửi chưa được, bạn thử lại nhé 💦");
+        }
+    } catch (err) {
+        alert("Lỗi kết nối, bạn thử lại nhé 💦");
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Gửi góp ý 💗";
+});
+
+document.getElementById("orderForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const phone = form.phone.value.replace(/[\s.\-]/g, "");
+
+    if (!/^(0|\+84)\d{9,10}$/.test(phone)) {
+        alert("Số điện thoại chưa đúng, bạn kiểm tra lại nhé 💦");
+        return;
+    }
+
+    const emailMsg = document.getElementById("orderEmailMsg");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())) {
+        emailMsg.classList.add("show");
+        form.email.classList.add("input-error");
+        form.email.focus();
+        return;
+    }
+
+    const btn = document.getElementById("orderBtn");
+    btn.disabled = true;
+    btn.textContent = "Đang đặt hàng...";
+
+    const order = buildOrder(form);
+    const data = new FormData(form);
+    data.append("_subject", "Đơn hàng " + order.code + " từ " + form.name.value);
+    data.append("ma_don", order.code);
+    data.append("giao_du_kien", deliveryText(order));
+    data.append("san_pham", cart.map(i => {
+        const p = getP(i.id);
+        return `${p.name}${i.size ? " - " + i.size : ""} x${i.qty} = ${formatPrice(p.price * i.qty)}`;
+    }).join("\n"));
+    data.append("tong_tien", formatPrice(cartTotal()));
+
+    // Có máy chủ: lưu đơn vào tài khoản của khách trước, rồi mới gửi email báo cho shop
+    if (SHEET_URL) {
+        const r = await api({ action: "order", token: session && session.token, order });
+        if (!r || !r.ok) {
+            if (r && r.error === "auth") {
+                saveSession(null);
+                pendingCheckout = true;
+                closeCheckout();
+                openAuth("Phiên đăng nhập đã hết hạn, bạn đăng nhập lại nhé!");
+            } else {
+                alert("Đặt hàng chưa được, bạn thử lại nhé 💦");
+            }
+            btn.disabled = false;
+            btn.textContent = "Đặt hàng 💗";
+            return;
+        }
+    }
+
+    let mailed = false;
+    try {
+        const res = await fetch(FORMSPREE_URL, {
+            method: "POST",
+            body: data,
+            headers: { "Accept": "application/json" }
+        });
+        mailed = res.ok;
+    } catch (err) {}
+
+    if (SHEET_URL || mailed) {
+        cart = [];
+        saveCart();
+        form.reset();
+        closeCheckout();
+        saveOrder(order);
+        showThankBubble("Đặt hàng thành công!", "Mã đơn " + order.code + " 🌸");
+    } else {
+        alert("Đặt hàng chưa được, bạn thử lại nhé 💦");
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Đặt hàng 💗";
+});
+
+/* ===== Đơn hàng ===== */
+// Dán link Google Apps Script vào đây để lưu đơn vào Google Sheet (xem apps-script.gs). Phải dán cùng link này vào admin.html.
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyKusjTd8i4deTRjzDBw_EeMwa0gN5cUGPAzTMReAN3J6GYgBzGiu8VC5UmYHdJPt3i/exec";
+const ORDERS_KEY = "pinkyOrders";
+const STATUSES = ["Chờ xác nhận", "Đang chuẩn bị", "Đang giao", "Đã giao", "Đã hủy"];
+let orders = [];
+try { orders = JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; } catch (e) { orders = []; }
+
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtDate = d => d.toLocaleDateString("vi-VN", { weekday: "short", day: "2-digit", month: "2-digit" });
+const deliveryText = o => fmtDate(new Date(o.deliveryFrom)) + " - " + fmtDate(new Date(o.deliveryTo));
+
+// TP.HCM: 2-3 ngày, tỉnh khác: 3-5 ngày (sửa số ngày theo thực tế của shop)
+function deliveryRange(address) {
+    const hcm = /(hồ chí minh|hcm|sài gòn|sai gon)/i.test(address);
+    const [a, b] = hcm ? [2, 3] : [3, 5];
+    const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
+    return [day(a), day(b)];
+}
+
+function buildOrder(form) {
+    const [from, to] = deliveryRange(form.address.value);
+    return {
+        code: "RN" + Date.now().toString(36).toUpperCase().slice(-6),
+        createdAt: new Date().toISOString(),
+        name: form.name.value.trim(), phone: form.phone.value.trim(),
+        email: form.email.value.trim(), address: form.address.value.trim(), note: form.note.value.trim(),
+        items: cart.map(i => { const p = getP(i.id); return `${p.name} x${i.qty} = ${formatPrice(p.price * i.qty)}`; }).join("\n"),
+        total: cartTotal(), status: STATUSES[0],
+        deliveryFrom: from.toISOString(), deliveryTo: to.toISOString()
+    };
+}
+
+function postSheet(payload) {
+    if (!SHEET_URL) return;
+    fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {});
+}
+
+function saveOrder(o) {
+    orders.push(o);
+    try { localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); } catch (e) {}
+    showOrderDone(o);
+}
+
+function showOrderDone(o) {
+    document.getElementById("orderDoneBody").innerHTML =
+        `<div class="row"><span>Mã đơn</span><b>${esc(o.code)}</b></div>
+         <div class="row"><span>Dự kiến giao</span><b>${esc(deliveryText(o))}</b></div>
+         <div class="row"><span>Nhận hàng tại</span><span style="text-align:right">${esc(o.address)}</span></div>
+         <div class="row"><span>Sản phẩm</span><span style="text-align:right;white-space:pre-line">${esc(o.items)}</span></div>
+         <div class="row total"><span>Tổng cộng</span><span>${formatPrice(o.total)}</span></div>
+         <p style="margin-top:10px;font-size:13px;line-height:1.6">Shop sẽ gọi xác nhận qua số ${esc(o.phone)} trước khi giao. Bạn nhớ chú ý điện thoại nhé 💗</p>`;
+    document.getElementById("orderDone").classList.add("show");
+}
+function closeOrderDone() { document.getElementById("orderDone").classList.remove("show"); }
+
+
+
+document.getElementById("orderForm").elements["email"].addEventListener("input", function() {
+    document.getElementById("orderEmailMsg").classList.remove("show");
+    this.classList.remove("input-error");
+});
+
+/* ===== Tài khoản khách hàng (hoạt động khi đã có SHEET_URL) ===== */
+const SESSION_KEY = "rinnaSession";
+let session = null, authMode = "login", pendingCheckout = false;
+try { session = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) { session = null; }
+
+function saveSession(sess) {
+    session = sess;
+    try { sess ? localStorage.setItem(SESSION_KEY, JSON.stringify(sess)) : localStorage.removeItem(SESSION_KEY); } catch (e) {}
+}
+
+async function api(payload) {
+    try {
+        const r = await fetch(SHEET_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        return await r.json();
+    } catch (e) { return null; }
+}
+
+function authTab(mode) {
+    authMode = mode;
+    document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+    document.getElementById("tabReg").classList.toggle("active", mode === "register");
+    document.getElementById("regFields").style.display = mode === "register" ? "flex" : "none";
+    document.getElementById("authName").required = document.getElementById("authPhone").required = mode === "register";
+    document.getElementById("authBtn").textContent = mode === "register" ? "Tạo tài khoản 💗" : "Đăng nhập 💗";
+}
+
+function openAuth(msg) {
+    closeMenu();
+    closeAll();
+    closeCheckout();
+    document.getElementById("authMsg").textContent = msg || "";
+    renderAuth();
+    document.getElementById("authModal").classList.add("show");
+}
+
+function closeAuth() {
+    pendingCheckout = false;
+    document.getElementById("authModal").classList.remove("show");
+}
+
+function renderAuth() {
+    const guest = !session;
+    document.getElementById("authGuest").style.display = guest ? "block" : "none";
+    document.getElementById("authUser").style.display = guest ? "none" : "block";
+    document.getElementById("authTitle").textContent = guest ? "👤 Tài khoản" : "👤 Xin chào, " + session.user.name;
+    if (guest) return;
+
+    const u = session.user;
+    document.getElementById("authProfile").innerHTML =
+        `<div class="row"><span>Email</span><b>${esc(u.email)}</b></div>
+         <div class="row"><span>Số điện thoại</span><span>${esc(u.phone || "—")}</span></div>
+         <div class="row"><span>Địa chỉ</span><span style="text-align:right">${esc(u.address || "—")}</span></div>`;
+    loadMyOrders();
+}
+
+async function loadMyOrders() {
+    const box = document.getElementById("myOrders");
+    box.textContent = "Đang tải đơn hàng...";
+    const r = await api({ action: "myOrders", token: session && session.token });
+    if (!r || !r.ok) {
+        if (r && r.error === "auth") { saveSession(null); renderAuth(); return; }
+        box.textContent = "Chưa tải được đơn hàng, bạn thử mở lại nhé 💦";
+        return;
+    }
+    box.innerHTML = r.orders.length ? r.orders.map(o => `
+        <div class="my-order">
+            <div class="row"><b>${esc(o.code)}</b><span class="status">${esc(o.status)}</span></div>
+            <div class="meta">${esc(new Date(o.createdAt).toLocaleString("vi-VN"))}</div>
+            <div style="white-space:pre-line">${esc(o.items)}</div>
+            <div class="row"><span>Dự kiến giao: ${esc(deliveryText(o))}</span><b>${formatPrice(+o.total || 0)}</b></div>
+        </div>`).join("") : "Bạn chưa có đơn hàng nào 🌸";
+}
+
+async function logoutAuth() {
+    const token = session && session.token;
+    saveSession(null);
+    closeAuth();
+    showToast("Đã đăng xuất 🌸");
+    if (token) api({ action: "logout", token });
+}
+
+document.getElementById("authForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const f = e.target;
+    const email = f.elements["email"].value.trim().toLowerCase();
+    const password = f.elements["password"].value;
+    const register = authMode === "register";
+
+    if (register && !/^(0|\+84)\d{9,10}$/.test(f.elements["phone"].value.replace(/[\s.\-]/g, ""))) {
+        alert("Số điện thoại chưa đúng, bạn kiểm tra lại nhé 💦");
+        return;
+    }
+
+    const btn = document.getElementById("authBtn");
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Đang xử lý...";
+
+    const r = await api(register
+        ? { action: "register", name: f.elements["name"].value, phone: f.elements["phone"].value, address: f.elements["address"].value, email, password }
+        : { action: "login", email, password });
+
+    btn.disabled = false;
+    btn.textContent = label;
+
+    if (!r || !r.ok) {
+        const msg = { exists: "Email này đã có tài khoản, bạn hãy đăng nhập nhé 💦", invalid: "Email hoặc mật khẩu chưa đúng 💦",
+                      weak: "Mật khẩu cần ít nhất 6 ký tự 💦", email: "Email chưa đúng định dạng 💦", name: "Bạn nhập họ tên giúp shop nhé 💦" };
+        alert(r ? (msg[r.error] || "Có lỗi xảy ra, bạn thử lại nhé 💦") : "Không kết nối được máy chủ, bạn thử lại nhé 💦");
+        return;
+    }
+
+    saveSession({ token: r.token, user: r.user });
+    f.reset();
+    const go = pendingCheckout;
+    document.getElementById("authMsg").textContent = "";
+    renderAuth();
+    if (go) { closeAuth(); openCheckout(); }
+});
+
+/* ===== Ảnh chuyển động ===== */
+const heroImages = [
+    "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=1200",
+    "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=1200",
+    "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=1200",
+    "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=1200",
+    "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1200",
+    "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=1200"
+];
+let heroIndex = 0, heroTimer = null;
+
+function goHero(i) {
+    const imgs = document.querySelectorAll("#heroSlides img");
+    const dots = document.querySelectorAll("#heroDots button");
+    heroIndex = (i + imgs.length) % imgs.length;
+    imgs.forEach((im, k) => im.classList.toggle("active", k === heroIndex));
+    dots.forEach((d, k) => d.classList.toggle("active", k === heroIndex));
+}
+
+function startHero() {
+    clearInterval(heroTimer);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    heroTimer = setInterval(() => goHero(heroIndex + 1), 4500);
+}
+
+function moveHero(step) { goHero(heroIndex + step); startHero(); }
+
+(function buildHero() {
+    const hero = document.getElementById("hero");
+    document.getElementById("heroSlides").innerHTML = heroImages.map((src, i) =>
+        `<img src="${src}" alt="Trang sức RINNA ${i + 1}" class="${i === 0 ? "active" : ""}">`).join("");
+    document.getElementById("heroDots").innerHTML = heroImages.map((_, i) =>
+        `<button class="${i === 0 ? "active" : ""}" onclick="moveHero(${i} - heroIndex)" aria-label="Ảnh ${i + 1}"></button>`).join("");
+
+    hero.addEventListener("mouseenter", () => clearInterval(heroTimer));
+    hero.addEventListener("mouseleave", startHero);
+
+    let touchX = null;
+    hero.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener("touchend", e => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) moveHero(dx < 0 ? 1 : -1);
+        touchX = null;
+    });
+    startHero();
+})();
+
+/* ===== Khởi tạo ===== */
+renderProducts(products, "homeProducts");
+applyNew();
+renderProducts(products.filter(p => p.category === "Bestseller"), "popularProducts");
+renderProducts(products.filter(p => p.oldPrice && p.oldPrice > p.price), "offerProducts");
+renderProducts(products, "searchProducts");
+renderCart();
+
+// Mở thẳng sản phẩm khi khách bấm vào link được chia sẻ (…#sp3)
+const sharedMatch = location.hash.match(/^#sp(\d+)$/);
+if (sharedMatch && getP(+sharedMatch[1])) showDetail(+sharedMatch[1]);
+</script>
+
+</body>
+</html>
